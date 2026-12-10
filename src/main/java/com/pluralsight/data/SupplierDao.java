@@ -11,7 +11,10 @@ public class SupplierDao {
         this.dataSource = dataSource;
     }
 
+    // Every method follows the same five stops: borrow a connection, prepare the
+    // SQL, fill the ?, read the rows, and let try-with-resources give the
+    // connection back.
     public Supplier getById(int supplierId) {
-
+        String sql = "SELECT SupplierId, CompanyName, ContactName, Country FROM Suppliers WHERE SupplierId = ";
     }
 }
